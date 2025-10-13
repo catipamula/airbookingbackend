@@ -12,6 +12,18 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
+import os
+import stripe
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+STRIPE_PUBLIC_KEY = os.getenv("STRIPE_PUBLIC_KEY", "pk_test_51QNszREOpq520XH9eMo4zIn8a0qGkk8V9WceLvS5UDIyXNnei6V57ixBDh2xW59NpElQVVQSLmNsrP08FDtEhQz1002qjylZfb")
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "sk_test_51QNszREOpq520XH99D1ZDQw3DLCKChzUlACQsqpM4BUNkpt5h5bCxmokG2OjstnurmiiN5HnAlB8xLnilpeKcP1G00Yr5gDFDk")
+
+# Initialize Stripe
+stripe.api_key = STRIPE_SECRET_KEY
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 

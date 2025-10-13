@@ -23,10 +23,17 @@ SECRET_KEY = "django-insecure-z$@m@2eh6u$4mj(in7y$ae%go@r(2%(%7s8ai@=q!wj66mjo10
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://flightmanagement-33kh.onrender.com",
+]
 
-
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://flightmanagement-33kh.onrender.com",
+    "http://localhost:8000",
+    "http://127.0.0.1:3000",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -60,6 +67,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://flightmanagement-33kh.onrender.com",
 ]
 
 CORS_ALLOW_CREDENTIALS = True

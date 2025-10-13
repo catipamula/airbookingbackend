@@ -20,7 +20,7 @@ The AirBooking backend is powered by **Django + Django REST Framework**. It hand
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/yourusername/airbooking-backend.git
+git clone https://github.com/catipamula/flightmanagement.git
 cd airbooking-backend
 ```
 
@@ -71,8 +71,8 @@ python manage.py runserver
 In your `.env` file or Render environment, add:
 
 ```
-STRIPE_PUBLIC_KEY=pk_test_51QNszREOpq520XH9eMo4zIn8a0qGkk8V9WceLvS5UDIyXNnei6V57ixBDh2xW59NpElQVVQSLmNsrP08FDtEhQz1002qjylZfb
-STRIPE_SECRET_KEY=sk_test_51QNszREOpq520XH99D1ZDQw3DLCKChzUlACQsqpM4BUNkpt5h5bCxmokG2OjstnurmiiN5HnAlB8xLnilpeKcP1G00Yr5gDFDk
+STRIPE_PUBLIC_KEY= **
+STRIPE_SECRET_KEY=**
 DEBUG=True
 ALLOWED_HOSTS=*
 ```

@@ -90,7 +90,7 @@ ALLOWED_HOSTS=*
 
 ## 🖼️ Screenshot Preview
 
-![Backend Screenshot](../screenshot/1.png)
+![Backend Screenshot](/screenshot/1.png)
 
 
 ---

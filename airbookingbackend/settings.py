@@ -42,7 +42,10 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
 ]
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
 # For Django >= 4.0, also add trusted origins for CSRF
 CSRF_TRUSTED_ORIGINS = [
     "https://flightmanagement-33kh.onrender.com",
@@ -55,9 +58,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+<<<<<<< HEAD
     "debug_toolbar",
     "rest_framework",
     "rest_framework_simplejwt",
+=======
+    'rest_framework',
+    'rest_framework_simplejwt',
+>>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
     "corsheaders",
     "flights",
     "bookings",
@@ -68,7 +76,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+<<<<<<< HEAD
     "debug_toolbar.middleware.DebugToolbarMiddleware",
+=======
+>>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -78,9 +89,12 @@ MIDDLEWARE = [
     
 ]
 
+<<<<<<< HEAD
 INTERNAL_IPS = [
             '127.0.0.1',
       ]
+=======
+>>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
@@ -188,4 +202,8 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'chakravarthy.atipamula@gmail.com'   # Your Gmail address
+<<<<<<< HEAD
 EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'               
+=======
+EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'               
+>>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591

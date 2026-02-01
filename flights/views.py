@@ -13,6 +13,7 @@ from rest_framework.permissions import IsAuthenticated
 import stripe
 from django.conf import settings
 import json
+from django.core.mail import send_mail
 
 from .models import User, Flight
 from .serializers import (
@@ -27,10 +28,6 @@ from .permissions import IsAdminUser, IsApprovedUser
 # Configure Stripe with your secret key
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
-# -------------------------------
-# TEST ENDPOINT
-# -------------------------------
-
 @api_view(['GET'])
 @permission_classes([permissions.AllowAny])
 def test_api(request):
@@ -44,10 +41,6 @@ def test_api(request):
         'bookings_count': Booking.objects.count()
     })
 
-# -------------------------------
-# USER AUTHENTICATION & REGISTRATION
-# -------------------------------
-
 class RegisterView(generics.CreateAPIView):
     """Register a new user (status Pending by default)."""
     queryset = User.objects.all()
@@ -57,21 +50,56 @@ class RegisterView(generics.CreateAPIView):
 class CustomTokenObtainPairView(TokenObtainPairView):
     """
     JWT login for approved users only.
+    Sends email notification after successful login.
     """
     def post(self, request, *args, **kwargs):
         username = request.data.get("username")
         user = User.objects.filter(username=username).first()
-
         if user and user.approval_status != "Approved":
             return Response(
                 {"detail": "Your account is not approved yet."},
                 status=status.HTTP_403_FORBIDDEN
             )
-        return super().post(request, *args, **kwargs)
+        
+        # Get the response from parent class (JWT token)
+        response = super().post(request, *args, **kwargs)
+        
+        # If login was successful (status 200), send email notification
+        if response.status_code == status.HTTP_200_OK and user and user.email:
+            try:
+                # Prepare email content
+                subject = 'Login Successful - AirBooking System'
+                message = f"""
+Hello {user.username},
 
-# -------------------------------
-# FLIGHT VIEWS
-# -------------------------------
+You have successfully logged into your AirBooking account.
+
+Login Details:
+- Username: {user.username}
+- Login Time: {timezone.now().strftime('%Y-%m-%d %H:%M:%S UTC')}
+
+If this was not you, please contact support immediately.
+
+Thank you for using AirBooking!
+
+Best regards,
+AirBooking Team
+                """
+                
+                # Send email
+                send_mail(
+                    subject=subject,
+                    message=message,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    fail_silently=False,
+                )
+                print(f"Login success email sent to {user.email}")
+            except Exception as e:
+                # Log error but don't fail the login
+                print(f"Error sending login email to {user.email}: {str(e)}")
+        
+        return response
 
 class FlightListView(generics.ListCreateAPIView):
     """List all flights or add new flight (auth users)."""
@@ -84,14 +112,6 @@ class FlightDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Flight.objects.all()
     serializer_class = FlightSerializer
     permission_classes = [IsApprovedUser]
-
-# -------------------------------
-# BOOKING VIEWS (moved to bookings app)
-# -------------------------------
-
-# -------------------------------
-# ADMIN USER MANAGEMENT
-# -------------------------------
 
 class PendingUsersView(generics.ListAPIView):
     """Admin can view all pending users."""
@@ -124,10 +144,6 @@ class ApproveUserView(APIView):
         user.save()
         return Response({'message': message}, status=status.HTTP_200_OK)
 
-# -------------------------------
-# ADMIN FLIGHT MANAGEMENT
-# -------------------------------
-
 class AdminFlightListView(generics.ListCreateAPIView):
     """Admin can view or add flights."""
     permission_classes = [IsAdminUser]
@@ -155,10 +171,6 @@ class AdminFlightStatusUpdateView(APIView):
             status=status.HTTP_200_OK
         )
 
-# -------------------------------
-# PAYMENT VIEWS
-# -------------------------------
-
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def create_payment_intent(request):
@@ -180,10 +192,8 @@ def create_payment_intent(request):
                     status=status.HTTP_400_BAD_REQUEST
                 )
         
-        # Calculate amount in cents (Stripe expects amount in smallest currency unit)
         amount = int(float(data['amount']) * 100)
-        
-        # Create PaymentIntent
+
         intent = stripe.PaymentIntent.create(
             amount=amount,
             currency=data.get('currency', 'usd'),
@@ -236,9 +246,6 @@ def confirm_payment(request):
                 {'error': 'Payment intent ID is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        
-        # For demo purposes, we'll simulate successful payment
-        # In production, you would retrieve and verify the actual Stripe PaymentIntent
         try:
             intent = stripe.PaymentIntent.retrieve(payment_intent_id)
             # For demo, we'll accept any status or simulate success
@@ -246,11 +253,11 @@ def confirm_payment(request):
                 # Simulate successful payment for demo
                 print(f"Demo mode: Simulating successful payment for intent {payment_intent_id}")
         except stripe.error.StripeError as e:
-            # For demo purposes, continue even if Stripe call fails
+            
             print(f"Demo mode: Stripe error ignored - {e}")
             intent = None
         
-        # For demo, we'll get flight_id and other data from the request instead of Stripe metadata
+        
         flight_id = data.get('flight_id') or (intent.metadata.get('flight_id') if intent else None)
         seat_class = data.get('seat_class') or (intent.metadata.get('seat_class') if intent else 'Economy')
         passenger_count = data.get('passenger_count') or (intent.metadata.get('passenger_count') if intent else 1)

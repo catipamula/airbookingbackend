@@ -7,4 +7,4 @@ python-decouple==3.8
 tzdata
 whitenoise
 pillow
-setuptools>=70.0.0
+setuptools

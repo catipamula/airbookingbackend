@@ -315,7 +315,7 @@ def get_payment_config(request):
     Get payment configuration for frontend
     """
     return Response({
-        'publishable_key': settings.STRIPE_PUBLISHABLE_KEY,
+        'publishable_key': settings.STRIPE_PUBLIC_KEY,
         'currency': 'usd',
     })
 

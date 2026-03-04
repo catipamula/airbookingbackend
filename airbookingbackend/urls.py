@@ -22,8 +22,4 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/auth/', include('flights.urls')),
     path('api/bookings/', include('bookings.urls')),
-<<<<<<< HEAD
-    path('__debug__/', include('debug_toolbar.urls')),
-=======
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
 ]

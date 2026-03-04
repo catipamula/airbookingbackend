@@ -12,9 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
-import os
 import stripe
-from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,9 +21,6 @@ STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "sk_test_51QNszREOpq520XH99D1
 
 # Initialize Stripe
 stripe.api_key = STRIPE_SECRET_KEY
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -42,10 +37,6 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
 ]
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
 # For Django >= 4.0, also add trusted origins for CSRF
 CSRF_TRUSTED_ORIGINS = [
     "https://flightmanagement-33kh.onrender.com",
@@ -58,14 +49,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-<<<<<<< HEAD
-    "debug_toolbar",
     "rest_framework",
     "rest_framework_simplejwt",
-=======
-    'rest_framework',
-    'rest_framework_simplejwt',
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
     "corsheaders",
     "flights",
     "bookings",
@@ -76,25 +61,13 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
-<<<<<<< HEAD
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
-=======
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    
 ]
-
-<<<<<<< HEAD
-INTERNAL_IPS = [
-            '127.0.0.1',
-      ]
-=======
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
@@ -114,12 +87,6 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ),
 }
-
-
-STRIPE_PUBLIC_KEY= "pk_test_51QNszREOpq520XH9eMo4zIn8a0qGkk8V9WceLvS5UDIyXNnei6V57ixBDh2xW59NpElQVVQSLmNsrP08FDtEhQz1002qjylZfb"
-
-STRIPE_SECRET_KEY= "sk_test_51QNszREOpq520XH99D1ZDQw3DLCKChzUlACQsqpM4BUNkpt5h5bCxmokG2OjstnurmiiN5HnAlB8xLnilpeKcP1G00Yr5gDFDk"
-
 
 AUTH_USER_MODEL = "flights.User"
 
@@ -202,8 +169,5 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'chakravarthy.atipamula@gmail.com'   # Your Gmail address
-<<<<<<< HEAD
-EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'               
-=======
-EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'               
->>>>>>> 5e42bbf717b0214df6906125f8f06d0845767591
+EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'
+DEFAULT_FROM_EMAIL = 'chakravarthy.atipamula@gmail.com'

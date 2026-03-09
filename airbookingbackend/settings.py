@@ -32,14 +32,14 @@ DEBUG = True
 # settings.py
 
 ALLOWED_HOSTS = [
-    "flightmanagement-33kh.onrender.com",  # Add your Render URL here
+    "https://airbookingbackend.onrender.com",  # Add your Render URL here
     "localhost",
     "127.0.0.1",
 ]
 
 # For Django >= 4.0, also add trusted origins for CSRF
 CSRF_TRUSTED_ORIGINS = [
-    "https://flightmanagement-33kh.onrender.com",
+    "https://airbookingbackend.onrender.com",
 ]
 
 INSTALLED_APPS = [
@@ -72,7 +72,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://flightmanagement-33kh.onrender.com",
+    "https://airbookingbackend.onrender.com",
 ]
 
 CORS_ALLOW_CREDENTIALS = True

@@ -13,34 +13,41 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 import os
 import stripe
+from decouple import AutoConfig, Csv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+config = AutoConfig(search_path=BASE_DIR)
 
-STRIPE_PUBLIC_KEY = os.getenv("STRIPE_PUBLIC_KEY", "pk_test_51QNszREOpq520XH9eMo4zIn8a0qGkk8V9WceLvS5UDIyXNnei6V57ixBDh2xW59NpElQVVQSLmNsrP08FDtEhQz1002qjylZfb")
-STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "sk_test_51QNszREOpq520XH99D1ZDQw3DLCKChzUlACQsqpM4BUNkpt5h5bCxmokG2OjstnurmiiN5HnAlB8xLnilpeKcP1G00Yr5gDFDk")
+STRIPE_PUBLIC_KEY = config("STRIPE_PUBLIC_KEY", default="")
+STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default="")
+STRIPE_WEBHOOK_SECRET = config("STRIPE_WEBHOOK_SECRET", default="")
+GEMINI_API_KEY = config("GEMINI_API_KEY", default="")
 
 # Initialize Stripe
 stripe.api_key = STRIPE_SECRET_KEY
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-z$@m@2eh6u$4mj(in7y$ae%go@r(2%(%7s8ai@=q!wj66mjo10"
+SECRET_KEY = config(
+    "SECRET_KEY",
+    default="django-insecure-dev-only-change-in-production"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = config("DEBUG", default=True, cast=bool)
 
-# settings.py
-
-ALLOWED_HOSTS = [
-    "https://airbookingbackend.onrender.com",  # Add your Render URL here
-    "localhost",
-    "127.0.0.1",
-]
+ALLOWED_HOSTS = config(
+    "ALLOWED_HOSTS",
+    default="airbookingbackend.onrender.com,localhost,127.0.0.1",
+    cast=Csv()
+)
 
 # For Django >= 4.0, also add trusted origins for CSRF
-CSRF_TRUSTED_ORIGINS = [
-    "https://airbookingbackend.onrender.com",
-]
+CSRF_TRUSTED_ORIGINS = config(
+    "CSRF_TRUSTED_ORIGINS",
+    default="https://airbookingbackend.onrender.com,http://localhost:3000,http://127.0.0.1:3000",
+    cast=Csv()
+)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -54,6 +61,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "flights",
     "bookings",
+    "ai_assistant",
 ]
 
 
@@ -69,15 +77,15 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://airbookingbackend.onrender.com",
-]
+CORS_ALLOWED_ORIGINS = config(
+    "CORS_ALLOWED_ORIGINS",
+    default="http://localhost:3000,http://127.0.0.1:3000,https://airbookingbackend.onrender.com",
+    cast=Csv()
+)
 
 CORS_ALLOW_CREDENTIALS = True
 
-CORS_ALLOW_ALL_ORIGINS = True  # For development only
+CORS_ALLOW_ALL_ORIGINS = config("CORS_ALLOW_ALL_ORIGINS", default=False, cast=bool)
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
@@ -163,11 +171,15 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Email Configuration for Gmail
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'chakravarthy.atipamula@gmail.com'   # Your Gmail address
-EMAIL_HOST_PASSWORD = 'mgqlrditwczgagug'
-DEFAULT_FROM_EMAIL = 'chakravarthy.atipamula@gmail.com'
+# Email Configuration
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_BACKEND = config(
+    'EMAIL_BACKEND',
+    default='django.core.mail.backends.smtp.EmailBackend' if EMAIL_HOST_PASSWORD else 'django.core.mail.backends.console.EmailBackend'
+)
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=10, cast=int)
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default=EMAIL_HOST_USER or 'noreply@airbooking.com')

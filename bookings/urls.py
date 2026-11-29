@@ -1,10 +1,14 @@
 from django.urls import path
-from .views import BookingListCreateView, BookingDetailView
+from .views import (
+    BookingCancelView,
+    BookingDetailView,
+    BookingListCreateView,
+    BookingTicketPDFView,
+)
 
 urlpatterns = [
-    # List all bookings for the logged-in user or create a new booking
     path('', BookingListCreateView.as_view(), name='booking-list-create'),
-
-    # Retrieve details of a specific booking by ID
     path('<int:pk>/', BookingDetailView.as_view(), name='booking-detail'),
+    path('<int:pk>/cancel/', BookingCancelView.as_view(), name='booking-cancel'),
+    path('<int:pk>/ticket/pdf/', BookingTicketPDFView.as_view(), name='booking-ticket-pdf'),
 ]
